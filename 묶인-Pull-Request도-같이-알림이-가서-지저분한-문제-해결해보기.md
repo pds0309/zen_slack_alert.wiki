@@ -50,4 +50,34 @@ Pull-request 의 경우 `/issues` 라는 리소스 컬렉션으로 구분지어�
 
 따라서 `github_url` 에 대해 axios head 요청을 보내고 302라면 메시지를 보내지 않도록 하는 처리를 추가할 것이다.
 
-  
+<br>
+
+```javascript
+const checkPullRequest = (github_url) => {
+  return axios
+    .head(github_url,{
+      maxRedirects: 0,
+      validateStatus: function (status) {
+        return status >= 200 && status <= 302;
+}
+    })
+    .then((response) => {
+      return response.status === 302 ? true : false;
+    })
+    .catch((error) => {
+      return false;
+    });
+};
+```
+
+<br>
+
+`redirect` 횟수를 0으로 제한해 302를 얻을 수 있게 한 뒤 302를 `.then` 에서 얻기 위한 처리를 해주었다.
+
+<br>
+
+![zonzonzon](https://user-images.githubusercontent.com/76927397/169564874-cc54941d-0f86-488f-982c-d51b63c76ec0.JPG)
+
+<br>
+
+이제 `Pull Request`를 제외하고 이슈의 파이프라인 이동에 대해서만 알림 메시지가 오는 것을 확인할 수 있다!
