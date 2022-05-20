@@ -41,4 +41,13 @@
 
 **2. 무식하게 해결하기**
 
+![curl1](https://user-images.githubusercontent.com/76927397/169550685-8595054a-3ff9-4b5f-a750-cf656996db1b.JPG)
+![curl2](https://user-images.githubusercontent.com/76927397/169550700-123b40a4-5f29-48be-9daa-0f373564b913.JPG)
+
+<br>
+
+Pull-request 의 경우 `/issues` 라는 리소스 컬렉션으로 구분지어져서 요청해도 `/pull` 로 `redirect` 되어 처리되고 있음을 발견하게 되었다.
+
+따라서 `github_url` 에 대해 axios head 요청을 보내고 302라면 메시지를 보내지 않도록 하는 처리를 추가할 것이다.
+
   
